@@ -1,8 +1,9 @@
 # WiFi QR
 
 Turn a network name and password into a printable QR card that guests scan to
-join your WiFi. Everything runs in the browser: the password is never sent
-anywhere.
+join your WiFi. Add an optional PNG, JPEG, or WebP logo to the center of the
+code; high error correction and a deliberately small image keep it scannable.
+Everything runs in the browser: the password and logo are never sent anywhere.
 
 ## Develop
 

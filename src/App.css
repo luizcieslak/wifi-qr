@@ -63,14 +63,14 @@
 /* ─────────────────────────  Workspace  ───────────────────────── */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: 1fr;
   gap: clamp(1.25rem, 3vw, 2rem);
   align-items: start;
 }
 
-@media (max-width: 780px) {
+@media (min-width: 781px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
 }
 
@@ -119,6 +119,94 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ink);
+}
+.field__optional {
+  margin-left: 0.25rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.field__help,
+.field__error {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.field__help {
+  color: var(--muted);
+}
+.field__error {
+  color: oklch(0.5 0.18 28);
+}
+
+.logo-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.logo-picker__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-ink);
+  background: var(--primary-wash);
+  border: 1px solid oklch(0.86 0.04 250);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.logo-picker__button:hover {
+  background: oklch(0.94 0.035 250);
+}
+.logo-picker__button:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.logo-picker__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.logo-picker__selection {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.logo-picker__selection img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 7px;
+}
+.logo-picker__selection span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logo-picker__selection button {
+  padding: 0.3rem 0.5rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.logo-picker__selection button:hover {
+  color: var(--ink);
+  background: var(--surface-2);
 }
 
 .field__wrap {
